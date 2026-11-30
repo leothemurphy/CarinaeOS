@@ -7,31 +7,60 @@
   const marcar = () => topo && topo.classList.toggle("rolado", scrollY > 8);
   addEventListener("scroll", marcar, { passive: true }); marcar();
 
-  // ---------- relógio da maquete ----------
-  const hora = $("#maq-hora");
-  const tic = () => { if (hora) hora.textContent = new Date().toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" }); };
-  tic(); setInterval(tic, 30000);
+  // ---------- a área de trabalho: Dock na beira de baixo, menu da lótus, música, lançador ----------
+  const ecra = $("#area-ecra");
+  if (ecra) {
+    let esconder = 0;
+    const mostrarDock = () => { clearTimeout(esconder); ecra.classList.add("com-dock"); };
+    const talvezEsconder = () => {
+      clearTimeout(esconder);
+      esconder = setTimeout(() => { if (!ecra.classList.contains("com-faixa")) ecra.classList.remove("com-dock"); }, 700);
+    };
+    const beira = $(".area-beira"), dockImg = $(".area-dock"), dockToque = $(".area-toque-dock");
+    [beira, dockToque].forEach(el => {
+      el.addEventListener("mouseenter", mostrarDock);
+      el.addEventListener("mouseleave", talvezEsconder);
+    });
+    // no toque não há "encostar": tocar na beira mostra a Dock
+    beira.addEventListener("click", () => ecra.classList.toggle("com-dock"));
+    const fechar = (menos) => ["menu", "musica", "faixa"].forEach(n => { if (n !== menos) ecra.classList.remove("com-" + n); });
+    $$(".area-toque").forEach(b => b.addEventListener("click", e => {
+      e.stopPropagation();
+      const n = b.dataset.abre;
+      fechar(n);
+      ecra.classList.toggle("com-" + n);
+      if (n === "faixa" && !ecra.classList.contains("com-faixa")) talvezEsconder();
+    }));
+    ecra.addEventListener("click", e => {
+      if (e.target.closest(".area-toque, .area-beira")) return;
+      fechar(""); talvezEsconder();
+    });
+    addEventListener("keydown", e => { if (e.key === "Escape") { fechar(""); talvezEsconder(); } });
+    dockImg && dockImg.decode && dockImg.decode().catch(() => {});
+  }
 
-  // ---------- a Dock, ao vivo ----------
-  const dock = $("#demo-dock"), desc = $("#dock-desc");
+  // ---------- a Dock: capturas reais de cada modelo ----------
+  const foto = $("#dock-foto"), desc = $("#dock-desc");
   const textos = {
-    fluent: "O modelo padrão. Um holofote desliza por baixo do ícone onde está o rato, e o ícone cresce um pouco.",
-    simples: "Sem animações: o ícone só acende. Para quem prefere tudo quieto ou tem um computador mais modesto.",
-    icones: "Sem fundo nenhum, só os ícones a flutuar sobre o papel de parede. Ao passar o rato, ondas como um sonar.",
-    orbita: "Um anel gira à volta do ícone onde está o rato. Fundo escuro e discreto.",
-    glass: "Vidro mais espesso, com brilho na aresta. O ícone inclina-se na direção do rato.",
-    windows: "Barra inteira no fundo do ecrã com os ícones ao centro, como no Windows 11. Bom para quem chega do Windows."
+    fluent: ["Padrão", "O modelo padrão: um holofote desliza por baixo do ícone onde está o rato."],
+    simples: ["Sem efeitos", "Sem animações: o ícone só acende. Para quem prefere tudo quieto ou tem um computador mais modesto."],
+    icones: ["Só ícones", "Sem fundo nenhum, só os ícones sobre o papel de parede. Ao passar o rato, ondas como um sonar."],
+    orbita: ["Órbita", "Um anel gira à volta do ícone onde está o rato."],
+    glass: ["Vidro", "Vidro mais fino, com brilho na aresta. O ícone inclina-se na direção do rato."],
+    windows: ["Windows 11", "Barra inteira no fundo do ecrã com os ícones ao centro, a pesquisa e o relógio, como no Windows 11."]
   };
   const escolherDock = b => {
     $$("[data-dock]").forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
-    const nome = b.dataset.dock;
-    dock.className = "demo-dock estilo-" + nome;
-    dock.style.removeProperty("--x");
-    desc.textContent = textos[nome] || "";
+    const n = b.dataset.dock, t = textos[n] || ["", ""];
+    foto.src = "img/real/dock-" + n + ".webp";
+    foto.width = n === "windows" ? 2560 : 880;
+    foto.alt = "A Dock do CarinaeOS no modelo " + t[0] + ", com o rato por cima do ícone Fotos";
+    foto.parentElement.classList.toggle("largo", n === "windows");
+    desc.textContent = t[1];
   };
-  if (dock && desc) {
+  if (foto && desc) {
+    Object.keys(textos).forEach(n => { const i = new Image(); i.src = "img/real/dock-" + n + ".webp"; });
     $$("[data-dock]").forEach(b => b.addEventListener("click", () => escolherDock(b)));
-    // setas esquerda/direita entre os modelos
     $(".dock-escolha")?.addEventListener("keydown", e => {
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
       const bs = $$("[data-dock]"), i = bs.indexOf(document.activeElement);
@@ -39,26 +68,6 @@
       const n = bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length];
       n.focus(); escolherDock(n);
     });
-    // holofote e inclinação seguem o rato
-    dock.addEventListener("mousemove", e => {
-      const r = dock.getBoundingClientRect();
-      dock.style.setProperty("--x", (e.clientX - r.left) + "px");
-      dock.classList.add("sobre");
-      if (dock.classList.contains("estilo-glass")) {
-        dock.querySelectorAll("img").forEach(img => {
-          const q = img.getBoundingClientRect();
-          const dx = (e.clientX - (q.left + q.width / 2)) / 120, dy = (e.clientY - (q.top + q.height / 2)) / 120;
-          img.style.setProperty("--ry", Math.max(-25, Math.min(25, dx * 25)) + "deg");
-          img.style.setProperty("--rx", Math.max(-20, Math.min(20, -dy * 20)) + "deg");
-        });
-      }
-    });
-    dock.addEventListener("mouseleave", () => {
-      dock.classList.remove("sobre");
-      dock.querySelectorAll("img").forEach(img => { img.style.removeProperty("--ry"); img.style.removeProperty("--rx"); });
-    });
-    const primeiro = $("[data-dock][aria-selected=true]") || $("[data-dock]");
-    if (primeiro) escolherDock(primeiro);
   }
 
   // ---------- abas de juntar as partes ----------

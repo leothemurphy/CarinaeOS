@@ -82,54 +82,26 @@ p { margin: 0; }
 .abertura-texto { display: grid; justify-items: center; gap: 24px; }
 .lead { font-size: 1.2rem; color: var(--tinta-2); max-width: 640px; }
 
-/* a maquete do ambiente (HTML, sem fotografias) */
-.maquete { perspective: 1800px; animation: subir .9s cubic-bezier(.2, .7, .2, 1) both; }
+/* a área de trabalho real (capturas do ambiente a correr), com a Dock, o menu, a música e o lançador por cima */
+.area { margin: 0; display: grid; gap: 14px; animation: subir .9s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes subir { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
-.maq-ecra {
-  position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; text-align: left;
-  background: url("img/novo/carina.webp") center / cover;
-  box-shadow: 0 50px 100px -40px rgba(35, 27, 58, 0.55), 0 0 0 1px rgba(35, 27, 58, 0.15);
-  transform: rotateX(4deg); font-size: clamp(7px, 1.05vw, 13px);
-}
-.maq-barra {
-  position: absolute; inset: 0 0 auto; height: 2.4em; display: flex; align-items: center; gap: 1em; padding: 0 1em;
-  background: rgba(23, 17, 42, 0.55); backdrop-filter: blur(8px); color: #eee9ff; font-weight: 500;
-}
-.maq-lotus img { width: 1.3em; height: 1.3em; filter: brightness(1.6); }
-.maq-esp { flex: 1; }
-.maq-pilula { background: rgba(255, 255, 255, 0.12); border-radius: 99px; padding: .15em .8em; }
-.maq-janela {
-  position: absolute; left: 6%; top: 12%; width: 54%; height: 62%; border-radius: .9em; overflow: hidden;
-  background: #f7f5fd; box-shadow: 0 2em 4em -1em rgba(0, 0, 0, 0.5);
-}
-.maq-titulo { height: 2.6em; display: flex; align-items: center; gap: .6em; padding: 0 1em; border-bottom: 1px solid #e6e0f3; color: #2a2740; font-weight: 600; }
-.maq-titulo span { flex: 1; }
-.maq-titulo i { width: .9em; height: .9em; border-radius: 50%; background: #d9d2ea; }
-.maq-titulo i:last-child { background: #ff6f91; }
-.maq-corpo { display: flex; height: calc(100% - 2.6em); }
-.maq-lado { width: 26%; background: #eeeaf8; padding: 1em .8em; display: grid; align-content: start; gap: .7em; }
-.maq-lado b { height: .8em; border-radius: 4px; background: #dcd4f0; }
-.maq-lado b:first-child { background: var(--petala); }
-.maq-pastas { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; padding: 1.4em; align-content: start; }
-.maq-pastas span { display: grid; justify-items: center; gap: .4em; color: #4a4566; font-size: .9em; }
-.maq-pastas img { width: 3.4em; height: 3.4em; }
-.maq-faixa {
-  position: absolute; right: 2%; top: 12%; width: 27%; height: 74%; border-radius: 1em; padding: 1.1em;
-  background: rgba(246, 244, 252, 0.94); box-shadow: 0 2em 4em -1em rgba(0, 0, 0, 0.45); display: grid; align-content: start; gap: 1em;
-}
-.maq-ola { display: flex; align-items: center; gap: .8em; color: #2a2740; }
-.maq-ola small { display: block; color: #6b6785; font-size: .85em; }
-.maq-ola strong { font-size: 1.15em; }
-.maq-foto { width: 2.8em; height: 2.8em; border-radius: 50%; background: linear-gradient(135deg, var(--petala), #ff9ec0); }
-.maq-busca { background: #fff; border-radius: .7em; padding: .55em .9em; color: #8b86a3; box-shadow: inset 0 0 0 1px #e6e0f3; }
-.maq-grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: .9em; }
-.maq-grade img { width: 100%; aspect-ratio: 1; }
-.maq-dock {
-  position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); display: flex; gap: .7em; padding: .6em .8em;
-  border-radius: 1.2em; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
-}
-.maq-dock img { width: 3.2em; height: 3.2em; }
-@media (max-width: 640px) { .maq-faixa { display: none; } .maq-janela { width: 88%; } }
+.area-ecra { position: relative; border-radius: 14px; overflow: hidden; line-height: 0;
+  box-shadow: 0 50px 100px -40px rgba(35, 27, 58, 0.55), 0 0 0 1px rgba(35, 27, 58, 0.15); }
+.area-fundo { width: 100%; height: auto; }
+.area-camada { position: absolute; height: auto; opacity: 0; pointer-events: none;
+  transition: opacity .18s ease, transform .22s cubic-bezier(.2, .8, .2, 1); }
+.area-dock { transform: translateY(40%); }
+.area-menu, .area-musica { transform: translateY(-6px); }
+.area-faixa { transform: translateX(8%); }
+.area-ecra.com-dock .area-dock, .area-ecra.com-menu .area-menu, .area-ecra.com-musica .area-musica,
+.area-ecra.com-faixa .area-faixa { opacity: 1; transform: none; }
+.area-toque { position: absolute; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 8px; }
+.area-toque:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.area-toque-dock { pointer-events: none; }
+.area-ecra.com-dock .area-toque-dock { pointer-events: auto; }
+.area-beira { position: absolute; left: 0; right: 0; bottom: 0; height: 9%; }
+.area figcaption { color: var(--tinta-2); font-size: 15px; line-height: 1.5; }
+@media (hover: none) { .area-beira { height: 14%; } }
 
 /* ---- números ---- */
 .numeros {
@@ -195,7 +167,11 @@ p { margin: 0; }
 }
 .dock-escolha button[aria-selected="true"] { background: var(--tinta); color: #fff; box-shadow: none; }
 .dock-palco { display: grid; gap: 18px; }
-.dock-ceu { border-radius: var(--raio); background: url("img/novo/carina.webp") center / cover; min-height: 400px; display: grid; align-items: end; justify-items: center; padding: 40px 20px 34px; }
+.dock-ceu { border-radius: var(--raio); overflow: hidden; background: #120c26; display: grid; place-items: center; line-height: 0; }
+.dock-ceu img { width: 100%; max-width: 880px; height: auto; }
+.dock-ceu.largo img { max-width: none; }
+.ilustra-real { background: #150f2a; display: grid; place-items: center; padding: 18px; }
+.ilustra-real img { height: 100%; width: auto; max-height: 100%; border-radius: 12px; }
 .dock-desc { color: var(--tinta-2); min-height: 3em; }
 .demo-dock { display: flex; align-items: flex-end; gap: 12px; padding: 10px 14px; border-radius: 22px; position: relative; transition: all .25s; }
 .demo-dock img { width: 54px; height: 54px; transition: transform .18s cubic-bezier(.2, .8, .2, 1); position: relative; z-index: 1; cursor: pointer; }

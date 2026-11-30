@@ -13,7 +13,7 @@
 <link rel="icon" href="img/lotus.svg" type="image/svg+xml">
 <link rel="preload" href="fontes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=20261130b">
+<link rel="stylesheet" href="estilo.css?v=20261130c">
 </head>
 <body>
 <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
@@ -46,42 +46,20 @@
       <a class="botao botao-claro" href="https://github.com/leothemurphy/CarinaeOS">Ver o código</a>
     </div>
   </div>
-  <div class="maquete" aria-label="Ilustração do ambiente do CarinaeOS: a barra em cima, uma janela e a Dock">
-    <div class="maq-ecra">
-      <div class="maq-barra">
-        <span class="maq-lotus"><img src="img/lotus.svg" alt="" width="14" height="14"></span>
-        <span class="maq-app">Documentos</span>
-        <span class="maq-esp"></span>
-        <span class="maq-pilula">♪ A tocar</span>
-        <span class="maq-hora" id="maq-hora">14:30</span>
-      </div>
-      <div class="maq-janela">
-        <div class="maq-titulo"><span>Documentos</span><i></i><i></i><i></i></div>
-        <div class="maq-corpo">
-          <div class="maq-lado"><b></b><b></b><b></b><b></b><b></b></div>
-          <div class="maq-pastas">
-            <span><img src="img/apps/arquivos.png" alt="" width="40" height="40">Imagens</span>
-            <span><img src="img/apps/arquivos.png" alt="" width="40" height="40">Músicas</span>
-            <span><img src="img/apps/arquivos.png" alt="" width="40" height="40">Vídeos</span>
-            <span><img src="img/apps/pdf.png" alt="" width="40" height="40">Fatura.pdf</span>
-            <span><img src="img/apps/compactador.png" alt="" width="40" height="40">Projeto.zip</span>
-            <span><img src="img/apps/fotos.png" alt="" width="40" height="40">Férias.jpg</span>
-          </div>
-        </div>
-      </div>
-      <div class="maq-faixa">
-        <div class="maq-ola"><span class="maq-foto"></span><div><small>Boa tarde,</small><strong>Ana</strong></div></div>
-        <div class="maq-busca">Pesquisar aplicações</div>
-        <div class="maq-grade">
-          <img src="img/apps/terminal.png" alt=""><img src="img/apps/orbita.png" alt=""><img src="img/apps/calendario.png" alt=""><img src="img/apps/notas.png" alt="">
-          <img src="img/apps/fotos.png" alt=""><img src="img/apps/calculadora.png" alt=""><img src="img/apps/monitor.png" alt=""><img src="img/apps/pulsar.png" alt="">
-        </div>
-      </div>
-      <div class="maq-dock">
-        <img src="img/apps/arquivos.png" alt=""><img src="img/apps/terminal.png" alt=""><img src="img/apps/orbita.png" alt=""><img src="img/apps/calendario.png" alt=""><img src="img/apps/pulsar.png" alt=""><img src="img/apps/configuracoes.png" alt="">
-      </div>
+  <figure class="area" id="area">
+    <div class="area-ecra" id="area-ecra">
+      <img class="area-fundo" src="img/real/area.webp" width="2560" height="1440" alt="A área de trabalho do CarinaeOS: a barra de cima com uma música a tocar e o papel de parede Carina">
+      <img class="area-camada area-dock" src="img/real/dock.webp" alt="" style="left:36.562%;top:93.75%;width:26.875%">
+      <img class="area-camada area-menu" src="img/real/menu.webp" alt="" style="left:0;top:3.056%;width:10.234%">
+      <img class="area-camada area-musica" src="img/real/musica.webp" alt="" style="left:76.797%;top:3.056%;width:13.516%">
+      <img class="area-camada area-faixa" src="img/real/faixa.webp" alt="" style="left:79.453%;top:3.056%;width:20.391%">
+      <button class="area-toque" data-abre="menu" style="left:0.3%;top:0.2%;width:2.2%;height:2.8%" aria-label="Abrir o menu da flor de lótus"></button>
+      <button class="area-toque" data-abre="musica" style="left:78.4%;top:0.2%;width:7.4%;height:2.8%" aria-label="Ver a música a tocar"></button>
+      <div class="area-beira" aria-hidden="true"></div>
+      <button class="area-toque area-toque-dock" data-abre="faixa" style="left:37.5%;top:95.3%;width:2.1%;height:3.8%" aria-label="Abrir o lançador pela flor de lótus da Dock"></button>
     </div>
-  </div>
+    <figcaption>Experimente: encoste o rato à beira de baixo para a Dock aparecer, carregue na flor de lótus da Dock ou da barra, e na música que está a tocar.</figcaption>
+  </figure>
 </section>
 
 <!-- ===== números ===== -->
@@ -117,16 +95,8 @@
   </article>
 
   <article class="peca peca-inversa">
-    <div class="ilustra ilustra-faixa" aria-hidden="true">
-      <div class="f-painel">
-        <div class="maq-ola"><span class="maq-foto"></span><div><small>Bom dia,</small><strong>Ana</strong></div></div>
-        <div class="maq-busca">Pesquisar aplicações</div>
-        <p>Recentes</p>
-        <div class="f-linha"><img src="img/apps/terminal.png" alt=""><img src="img/apps/arquivos.png" alt=""><img src="img/apps/orbita.png" alt=""><img src="img/apps/calendario.png" alt=""></div>
-        <p>Todas as aplicações</p>
-        <div class="f-linha"><span class="f-pasta"><img src="img/apps/notas.png" alt=""><img src="img/apps/fotos.png" alt=""><img src="img/apps/pdf.png" alt=""><img src="img/apps/captura.png" alt=""></span><img src="img/apps/calculadora.png" alt=""><img src="img/apps/monitor.png" alt=""><img src="img/apps/casa.png" alt=""></div>
-        <div class="f-linha"><img src="img/apps/pulsar.png" alt=""><img src="img/apps/tube.png" alt=""><img src="img/apps/escudo.png" alt=""><img src="img/apps/emojis.png" alt=""></div>
-      </div>
+    <div class="ilustra ilustra-real">
+      <img src="img/real/faixa.webp" width="522" height="1286" alt="O lançador do CarinaeOS: a faixa à direita com a saudação, a pesquisa, as pastas Escritório e Ferramentas e os aplicativos">
     </div>
     <div class="peca-texto">
       <h3>Aurora</h3>
@@ -176,13 +146,9 @@
   </div>
   <div class="dock-palco" role="tabpanel">
     <div class="dock-ceu">
-      <div class="demo-dock estilo-fluent" id="demo-dock">
-        <img src="img/apps/arquivos.png" alt="Documentos"><img src="img/apps/terminal.png" alt="Terminal"><img src="img/apps/orbita.png" alt="Órbita">
-        <img src="img/apps/calendario.png" alt="Calendário"><img src="img/apps/pulsar.png" alt="Pulsar"><img src="img/apps/fotos.png" alt="Fotos">
-        <img src="img/apps/notas.png" alt="Notas"><img src="img/apps/configuracoes.png" alt="Configurações">
-      </div>
+      <img id="dock-foto" src="img/real/dock-fluent.webp" width="880" height="190" alt="A Dock do CarinaeOS no modelo Padrão, com o rato por cima do ícone Fotos">
     </div>
-    <p class="dock-desc" id="dock-desc" aria-live="polite">Padrão: um holofote desliza por baixo do ícone onde está o rato. Passe o rato por cima.</p>
+    <p class="dock-desc" id="dock-desc" aria-live="polite">O modelo padrão: um holofote desliza por baixo do ícone onde está o rato.</p>
   </div>
   <ul class="dock-extras">
     <li><strong>Lupa</strong> os ícones crescem ao passar o rato, quanto quiser (ou nada)</li>
@@ -369,6 +335,6 @@ cd carinaeos-ambiente-1.0-beta
   </nav>
 </footer>
 
-<script src="site.js?v=20261130b" defer></script>
+<script src="site.js?v=20261130c" defer></script>
 </body>
 </html>
